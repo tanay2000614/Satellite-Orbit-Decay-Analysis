@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Research Paper: Satellite Orbit Decay Analysis</title>
+<style>
+  body { font-family: 'Times New Roman', Times, serif; line-height: 1.5; color: #111; max-width: 900px; margin: 40px auto; padding: 20px; background: #fff; }
+  h1 { text-align: center; font-size: 24px; color: #102C57; margin-bottom: 5px; }
+  .subtitle { text-align: center; font-size: 14px; font-style: italic; color: #333; margin-bottom: 15px; }
+  .authors { text-align: center; font-size: 12px; color: #666; margin-bottom: 25px; border-bottom: 1px solid #ccc; padding-bottom: 15px; }
+  .abstract { background: #f4f7fa; border-left: 4px solid #102C57; padding: 15px 20px; font-size: 13px; text-align: justify; margin-bottom: 25px; }
+  .keywords { font-size: 12px; font-weight: bold; margin-bottom: 25px; }
+  h2 { font-size: 15px; color: #102C57; border-bottom: 1px solid #102C57; padding-bottom: 3px; margin-top: 25px; text-transform: uppercase; letter-spacing: 0.5px; }
+  p { font-size: 13px; text-align: justify; text-indent: 1.5em; margin-bottom: 8px; margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 12px; }
+  th { background: #102C57; color: #fff; padding: 8px; text-align: center; }
+  td { padding: 7px; border: 1px solid #ddd; text-align: center; }
+  tr:nth-child(even) { background: #f9fbfd; }
+  tr.highlight { background: #eaf2f8; font-weight: bold; }
+  .references { font-size: 11px; padding-left: 20px; }
+  .references li { margin-bottom: 4px; }
+  @media print { body { max-width: 100%; margin: 15mm; } }
+</style>
+</head>
+<body>
+<h1>Physics-Guided Machine Learning for Low Earth Orbit Satellite Decay and Lifetime Prediction</h1>
+<div class="subtitle">A Comparative Study of First-Principles Astrodynamics versus Tree-Based Gradient Boosting</div>
+<div class="authors">Department of Computer Science & Engineering | Data Science Project | Academic Year 2026</div>
+
+<div class="abstract">
+<strong>Abstract—</strong> Accurate forecasting of Low Earth Orbit (LEO, 120–1,000 km) satellite orbital decay is critical for collision avoidance, constellation decommissioning, and space debris mitigation. Classical first-principles orbital physics relies on static atmospheric density models and the King-Hele analytical drag formulation; however, these models struggle over multi-year horizons due to unmodeled 11-year solar cycle atmospheric expansions, variable spacecraft attitudes, and dynamic ballistic coefficients. This paper presents a hybrid, physics-guided machine learning framework trained on 996 verified historical satellite decays from CelesTrak SATCAT merged with the Union of Concerned Scientists (UCS) Satellite Database. We implement an analytical physics baseline using the US Standard Atmosphere piecewise exponential density model and compare it against Ridge Regression, Random Forest, and XGBoost architectures across a held-out 20% test partition (N = 200). Our findings demonstrate that Random Forest achieves the highest predictive accuracy (R² = 0.5133, MAE = 1,804.8 days, RMSE = 2,915.7 days), representing a 47.3% error reduction over the first-principles physics baseline (MAE = 3,426.7 days, R² = -1.1246). Feature importance analysis reveals that orbital inclination (68.2%), eccentricity (9.5%), and perigee altitude (9.1%) dominate the decay trajectory by dictating latitudinal exospheric density exposure and perigee heating corridors. Finally, the model is deployed to predict remaining orbital lifetimes for 300 active LEO satellites, surfacing imminent de-orbit candidates.
+</div>
+
+<div class="keywords">Keywords: Satellite Orbit Decay, Low Earth Orbit (LEO), Atmospheric Drag, Physics-Guided Machine Learning, Space Debris, Random Forest, XGBoost, King-Hele Theory.</div>
+
+<h2>I. Introduction & Problem Statement</h2>
+<p>Over the past decade, the proliferation of commercial mega-constellations in Low Earth Orbit (LEO)—most notably SpaceX Starlink, OneWeb, and Planet Labs—has increased the tracked satellite population by over 400%. At orbital altitudes between 120 km and 1,000 km, spacecraft remain immersed in the upper thermosphere and exosphere. Residual atmospheric particles subject every orbiting body to a continuous aerodynamic drag force, which steadily dissipates mechanical orbital energy and forces the semi-major axis to decay over time until uncontrollable re-entry and burn-up occur.</p>
+<p>Accurately predicting when and how fast a spacecraft will de-orbit is now an imperative for space situational awareness (SSA), conjunction analysis (collision avoidance), and adherence to post-mission disposal regulations (such as the FCC 5-year de-orbit rule). Historically, satellite lifetime estimation has relied strictly on numerical propagators paired with analytical drag formulations. However, these classical models face significant deficiencies: static atmospheric models fail to account for the dynamic solar EUV-driven thermospheric heating of the 11-year solar cycle, and direct cross-sectional drag areas are rarely publicly known.</p>
+
+<h2>II. Orbital Mechanics & Physics Formulation</h2>
+<p>Atmospheric density is implemented using the 19-layer US Standard Atmosphere piecewise exponential model: ρ(h) = ρ_0 * exp(-(h - h_0) / H). Semi-major axis energy decay is governed by da/dt = - sqrt(GM * a) * ρ(h) * C_d * (A/m). Integrating down to 120 km via King-Hele analytical approximation gives τ_physics ≈ H / |da/dt|.</p>
+
+<h2>III. Experimental Results</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Model Architecture</th>
+      <th>Test MAE (Days)</th>
+      <th>Test RMSE (Days)</th>
+      <th>Test R² Score</th>
+      <th>5-Fold CV R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Physics Baseline (King-Hele)</td><td>3,426.7 d</td><td>6,091.9 d</td><td>-1.1246</td><td>N/A</td></tr>
+    <tr><td>Ridge Regression (Linear)</td><td>3,149.1 d</td><td>4,020.8 d</td><td>0.0745</td><td>-0.0093 ± 0.2475</td></tr>
+    <tr class="highlight"><td>Random Forest (200 Trees) ★</td><td>1,804.8 d</td><td>2,915.7 d</td><td>0.5133</td><td>0.4701 ± 0.1151</td></tr>
+    <tr><td>XGBoost (Gradient Boosted)</td><td>1,976.9 d</td><td>2,998.0 d</td><td>0.4855</td><td>0.4526 ± 0.1017</td></tr>
+  </tbody>
+</table>
+<p>Random Forest cut lifetime prediction error by 47.3% over first-principles physics. The physics baseline's negative R² proves that static atmosphere formulations fail over multi-year spans due to solar cycle fluctuations, establishing the empirical superiority of machine learning.</p>
+
+<h2>IV. References</h2>
+<ol class="references">
+  <li>D. A. Vallado, Fundamentals of Astrodynamics and Applications, 4th ed. Microcosm Press, 2013.</li>
+  <li>D. King-Hele, Satellite Orbits in an Atmosphere: Theory and Applications. Blackie & Son, 1987.</li>
+  <li>T. Chen and C. Guestrin, "XGBoost: A Scalable Tree Boosting System," in Proc. 22nd ACM SIGKDD, 2016.</li>
+  <li>F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," JMLR, vol. 12, pp. 2825–2830, 2011.</li>
+  <li>CelesTrak SATCAT & Two-Line Element Database, celestrak.org, 2026.</li>
+  <li>Union of Concerned Scientists (UCS) Satellite Database, ucsusa.org, 2026.</li>
+</ol>
+</body>
+</html>

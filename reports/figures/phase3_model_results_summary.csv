@@ -1,0 +1,5 @@
+Model,Test MAE (days),Test RMSE (days),Test R²,CV R² (mean)
+Physics Baseline,3426.7,6091.9,-1.1246,
+Linear Regression,3149.1,4020.8,0.0745,-0.0093
+Random Forest,1804.8,2915.7,0.5133,0.4701
+XGBoost,1976.9,2998.0,0.4855,0.4526

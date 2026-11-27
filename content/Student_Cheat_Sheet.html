@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Cheat Sheet – Satellite Orbit Decay Analysis</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #222;
+    padding: 20px;
+  }
+  .page-title {
+    background: linear-gradient(135deg, #102C57, #1a4a8a);
+    color: white;
+    text-align: center;
+    padding: 30px 20px 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .page-title h1 { font-size: 26px; margin-bottom: 6px; }
+  .page-title p { font-size: 14px; opacity: 0.85; }
+  .badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #111;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-top: 4px solid #102C57;
+  }
+  .card.green { border-top-color: #16a34a; }
+  .card.orange { border-top-color: #ea580c; }
+  .card.purple { border-top-color: #7c3aed; }
+  .card.teal { border-top-color: #0891b2; }
+  .card.red { border-top-color: #dc2626; }
+  .card.gold { border-top-color: #d97706; }
+  .card h2 { font-size: 15px; color: #102C57; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .icon { font-size: 20px; }
+  .card.green h2 { color: #16a34a; }
+  .card.orange h2 { color: #ea580c; }
+  .card.purple h2 { color: #7c3aed; }
+  .card.teal h2 { color: #0891b2; }
+  .card.red h2 { color: #dc2626; }
+  .card.gold h2 { color: #d97706; }
+  .term {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .term:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .term .name {
+    font-weight: bold;
+    color: #102C57;
+    font-size: 13px;
+  }
+  .term .def {
+    font-size: 12.5px;
+    color: #444;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .term .eli5 {
+    font-size: 11.5px;
+    color: #16a34a;
+    font-style: italic;
+    margin-top: 2px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th { background: #102C57; color: white; padding: 7px 10px; text-align: left; font-size: 11.5px; }
+  td { padding: 7px 10px; border-bottom: 1px solid #eee; font-size: 12px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr.best td { background: #d1fae5; font-weight: bold; }
+  .highlight-box {
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+  .highlight-box .label { font-weight: bold; color: #d97706; margin-bottom: 4px; font-size: 12px; }
+  .full-width {
+    grid-column: 1 / -1;
+  }
+  .library-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .lib-badge {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .lib-badge .lib-name { font-weight: bold; color: #1d4ed8; }
+  .lib-badge .lib-desc { color: #555; display: block; font-size: 11px; }
+  .phase-block {
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-left: 3px solid #102C57;
+    font-size: 12.5px;
+  }
+  .phase-block .phase-title { font-weight: bold; color: #102C57; margin-bottom: 3px; }
+  .answer-q { font-size: 12.5px; margin-bottom: 10px; }
+  .answer-q .q { font-weight: bold; color: #dc2626; font-size: 12px; }
+  .answer-q .a { color: #333; font-size: 12px; margin-top: 3px; line-height: 1.6; }
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+  }
+  @media print {
+    body { background: white; padding: 5mm; }
+    .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .grid, .grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>📋 Student Cheat Sheet</h1>
+  <p>Satellite Orbit Decay Analysis — Everything you need to know to confidently explain your project</p>
+  <span class="badge">3rd Semester | CS/Data Science | 80 Marks Project</span>
+</div>
+
+<!-- Row 1: The Big Picture + Dataset -->
+<div class="grid">
+
+  <div class="card">
+    <h2><span class="icon">🎯</span> What Is This Project, In One Paragraph</h2>
+    <div class="term">
+      <div class="def">Satellites flying in Low Earth Orbit (LEO) slowly lose altitude because of air drag (yes, space has tiny amounts of air). We want to predict <strong>how many days a satellite has left before it re-enters Earth's atmosphere</strong>.</div>
+    </div>
+    <div class="term">
+      <div class="def">We tried two approaches: (1) Using pure physics formulas and (2) Training machine learning models on historical data from 996 satellites that already decayed. The ML models won — they cut prediction error by <strong>47.3%</strong>.</div>
+    </div>
+    <div class="highlight-box">
+      <div class="label">🏆 Best Result</div>
+      Random Forest predicted satellite lifetime with R² = 0.5133 (explains 51.3% of the variation), vs. pure physics which had a <em>negative</em> R² — meaning it was literally worse than just guessing the average!
+    </div>
+  </div>
+
+  <div class="card green">
+    <h2><span class="icon">📊</span> Our Dataset — What Data We Used</h2>
+    <div class="term">
+      <div class="name">CelesTrak SATCAT</div>
+      <div class="def">A public database maintained by Dr. T.S. Kelso containing historical records of thousands of satellites including their orbital parameters and decay dates.</div>
+      <div class="eli5">→ Think of it as a "birth and death record" for every tracked satellite</div>
+    </div>
+    <div class="term">
+      <div class="name">UCS Satellite Database</div>
+      <div class="def">Union of Concerned Scientists database with extra details about active satellites: purpose, owner country, launch mass.</div>
+      <div class="eli5">→ Adds the "biography" details to each satellite</div>
+    </div>
+    <div class="term">
+      <div class="name">TLE (Two-Line Element)</div>
+      <div class="def">A standardized 2-line text format used by NASA/NORAD to describe a satellite's position and orbit parameters. Used by the Skyfield library to calculate orbital data.</div>
+      <div class="eli5">→ Like GPS coordinates, but for satellites in space</div>
+    </div>
+    <table style="margin-top:10px">
+      <tr><th>Stat</th><th>Value</th></tr>
+      <tr><td>Training satellites</td><td>796 (decayed, historical)</td></tr>
+      <tr><td>Test satellites</td><td>200 (held-out)</td></tr>
+      <tr><td>Live prediction</td><td>300 active LEO satellites</td></tr>
+      <tr><td>Features used</td><td>12 orbital parameters</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- Row 2: Key Terms -->
+<div style="margin-bottom:20px">
+  <div class="card purple">
+    <h2><span class="icon">📚</span> Key Definitions — Explain These Confidently</h2>
+    <div class="grid-3" style="margin-top:10px; gap:16px">
+      <div>
+        <div class="term">
+          <div class="name">Low Earth Orbit (LEO)</div>
+          <div class="def">Orbital altitudes between 160 km and 2,000 km above Earth. Most weather satellites, spy satellites, and the ISS are here.</div>
+          <div class="eli5">→ The "closest lane" of space traffic</div>
+        </div>
+        <div class="term">
+          <div class="name">Orbital Decay</div>
+          <div class="def">The gradual lowering of a satellite's orbit due to air drag until it eventually re-enters and burns up.</div>
+          <div class="eli5">→ Like a ball rolling down a spiral slide, slowly</div>
+        </div>
+        <div class="term">
+          <div class="name">Atmospheric Drag</div>
+          <div class="def">The friction force that thin upper-atmosphere air exerts on a satellite. Even at 400 km altitude, there are enough air molecules to slow satellites down over time.</div>
+          <div class="eli5">→ Like how you slow down when you run into wind</div>
+        </div>
+        <div class="term">
+          <div class="name">Perigee</div>
+          <div class="def">The lowest point of a satellite's elliptical orbit around Earth. Lower perigee = more air drag = faster decay.</div>
+          <div class="eli5">→ The "closest approach" point in the orbit</div>
+        </div>
+      </div>
+      <div>
+        <div class="term">
+          <div class="name">Inclination</div>
+          <div class="def">The tilt of the satellite's orbit relative to Earth's equator (0° = equatorial, 90° = polar). Our most important feature (68.2% importance)!</div>
+          <div class="eli5">→ The "angle" of the orbit path over the globe</div>
+        </div>
+        <div class="term">
+          <div class="name">Eccentricity</div>
+          <div class="def">How oval-shaped the orbit is. 0 = perfect circle, 1 = parabola. Most LEO satellites have eccentricity close to 0 (nearly circular).</div>
+          <div class="eli5">→ Measures how "squished" the orbit ellipse is</div>
+        </div>
+        <div class="term">
+          <div class="name">Mean Motion</div>
+          <div class="def">How many complete orbits a satellite completes per day. ISS does ~15.5 orbits/day. Higher mean motion = lower orbit.</div>
+          <div class="eli5">→ Speed measured in "laps per day"</div>
+        </div>
+        <div class="term">
+          <div class="name">BSTAR Drag Term</div>
+          <div class="def">A TLE parameter that estimates the satellite's aerodynamic drag coefficient × frontal area ÷ mass. Used in physics calculations.</div>
+          <div class="eli5">→ How "draggy" the satellite is, encoded in a number</div>
+        </div>
+      </div>
+      <div>
+        <div class="term">
+          <div class="name">R² Score (R-squared)</div>
+          <div class="def">A metric from 0 to 1 measuring how well a model's predictions match reality. R² = 1.0 is perfect. R² = 0 means the model is no better than guessing the average. Negative R² means the model is WORSE than guessing.</div>
+          <div class="eli5">→ The model's "accuracy score" (higher = better)</div>
+        </div>
+        <div class="term">
+          <div class="name">MAE (Mean Absolute Error)</div>
+          <div class="def">The average absolute difference between predicted and actual values. In our case, measured in days. Lower is better.</div>
+          <div class="eli5">→ "On average, we were off by X days"</div>
+        </div>
+        <div class="term">
+          <div class="name">Cross-Validation (5-fold)</div>
+          <div class="def">A technique where we split training data into 5 parts, train on 4, test on 1, repeat 5 times, and average the scores. Ensures results are reliable, not lucky.</div>
+          <div class="eli5">→ Like checking your answer 5 different ways</div>
+        </div>
+        <div class="term">
+          <div class="name">Space Debris</div>
+          <div class="def">Dead satellites, rocket stages, and fragments in orbit. ~27,000+ tracked objects. Uncontrolled decay timing is a safety hazard.</div>
+          <div class="eli5">→ Space's version of litter — dangerously fast litter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: Libraries + Models -->
+<div class="grid">
+
+  <div class="card teal">
+    <h2><span class="icon">🐍</span> Python Libraries We Used</h2>
+    <div class="library-row">
+      <div class="lib-badge">
+        <span class="lib-name">skyfield</span>
+        <span class="lib-desc">Parse TLE data, compute orbital parameters from real satellite data</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">pandas</span>
+        <span class="lib-desc">Load, clean, merge, and manipulate the satellite datasets (DataFrames)</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">numpy</span>
+        <span class="lib-desc">Math operations — arrays, exponentials for density model, log calculations</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">scikit-learn</span>
+        <span class="lib-desc">Linear Regression, Random Forest, train/test split, cross-validation, metrics (R², MAE, RMSE)</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">xgboost</span>
+        <span class="lib-desc">XGBoost gradient boosting model — the "fancy" tree-based ML algorithm</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">matplotlib</span>
+        <span class="lib-desc">All the charts and graphs in our reports</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">seaborn</span>
+        <span class="lib-desc">Prettier statistical charts (heatmaps, distribution plots)</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">joblib/pickle</span>
+        <span class="lib-desc">Save trained ML models to disk (.pkl files) so we don't retrain every time</span>
+      </div>
+      <div class="lib-badge">
+        <span class="lib-name">python-docx</span>
+        <span class="lib-desc">Generate the Word (.docx) report and presentation guide documents</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card orange">
+    <h2><span class="icon">🤖</span> Our Three ML Models — Explained Simply</h2>
+    <div class="term">
+      <div class="name">Linear Regression (Ridge)</div>
+      <div class="def">Tries to fit a straight line through the data to predict lifetime. Very simple and fast, but can't handle complex non-linear patterns. Added "Ridge" regularization to prevent overfitting.</div>
+      <div class="eli5">→ Like using a ruler to draw a best-fit line on a scatter plot</div>
+    </div>
+    <div class="term">
+      <div class="name">Random Forest ★ (BEST)</div>
+      <div class="def">Builds 200 different decision trees, each trained on a random subset of the data, then averages their predictions. Very good at capturing complex non-linear patterns and resistant to overfitting.</div>
+      <div class="eli5">→ Like asking 200 different people their opinion and taking the average</div>
+    </div>
+    <div class="term">
+      <div class="name">XGBoost (eXtreme Gradient Boosting)</div>
+      <div class="def">Builds trees sequentially, where each new tree tries to fix the mistakes of the previous ones. Very powerful and used in most Kaggle competition winning solutions.</div>
+      <div class="eli5">→ Like learning from your mistakes, tree by tree</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Row 4: Results Table -->
+<div style="margin-bottom:20px">
+  <div class="card gold">
+    <h2><span class="icon">📈</span> Our Results — Memorize This Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>MAE (days)</th>
+          <th>RMSE (days)</th>
+          <th>R² Score</th>
+          <th>CV R² (5-fold)</th>
+          <th>What This Means</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Physics Baseline (pure formula)</td>
+          <td>3,426.7</td>
+          <td>6,091.9</td>
+          <td>-1.1246</td>
+          <td>N/A</td>
+          <td>Negative R² = worse than guessing! Shows physics alone fails.</td>
+        </tr>
+        <tr>
+          <td>Linear Regression</td>
+          <td>3,149.1</td>
+          <td>4,020.8</td>
+          <td>0.0745</td>
+          <td>-0.0093 ± 0.2475</td>
+          <td>Barely better than physics. Too simple for this problem.</td>
+        </tr>
+        <tr class="best">
+          <td>Random Forest ★ BEST</td>
+          <td>1,804.8</td>
+          <td>2,915.7</td>
+          <td>0.5133</td>
+          <td>0.4701 ± 0.1151</td>
+          <td>Best model! 47.3% less error than physics formula.</td>
+        </tr>
+        <tr>
+          <td>XGBoost</td>
+          <td>1,976.9</td>
+          <td>2,998.0</td>
+          <td>0.4855</td>
+          <td>0.4526 ± 0.1017</td>
+          <td>Very close to Random Forest. Second best.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="highlight-box" style="margin-top:14px">
+      <div class="label">💡 How to explain the R² = -1.12 in viva</div>
+      "The physics formula uses a simplified, fixed atmospheric density model. But the real atmosphere expands and contracts with the sun's 11-year solar cycle, which the formula doesn't account for. So it gives wildly inaccurate predictions, even worse than just saying 'every satellite lives the average number of days'. This proves that we need data-driven ML to capture these real-world complexities."
+    </div>
+  </div>
+</div>
+
+<!-- Row 5: Feature Importances + Phases -->
+<div class="grid">
+
+  <div class="card">
+    <h2><span class="icon">🏗️</span> Project Phases — The Story Arc</h2>
+    <div class="phase-block">
+      <div class="phase-title">Phase 1 — Data Collection & Exploration</div>
+      What we did: Connected to CelesTrak API using Skyfield, downloaded active + historical satellite data, explored the dataset (scatter plots, distributions), identified which satellites had already decayed.
+    </div>
+    <div class="phase-block">
+      <div class="phase-title">Phase 2 — Physics Baseline</div>
+      What we did: Implemented the atmospheric drag formula (ρ(h) = ρ₀ × e^(−h/H)) and King-Hele orbital decay approximation. Tested it against 960 real decayed satellites. Result: terrible R² of −0.59 → proved we need ML.
+    </div>
+    <div class="phase-block">
+      <div class="phase-title">Phase 3 — Machine Learning Models</div>
+      What we did: Engineered 12 features from raw orbital data, trained 3 ML models (Linear Regression, Random Forest, XGBoost), evaluated with 80/20 split + 5-fold CV, saved best model (Random Forest), used it to predict remaining lifetime of 300 active satellites.
+    </div>
+    <div class="phase-block" style="border-left-color:#f59e0b;">
+      <div class="phase-title" style="color:#d97706;">Academic Deliverables</div>
+      Research paper (.docx + .html), Presentation guide, Master Jupyter Notebook with all 20 figures.
+    </div>
+  </div>
+
+  <div class="card green">
+    <h2><span class="icon">⭐</span> Feature Importance — Why Inclination Matters Most</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Importance</th><th>Why It Matters</th></tr></thead>
+      <tbody>
+        <tr><td><strong>inclination_deg</strong></td><td><strong>68.2%</strong></td><td>Determines which latitudes the satellite passes through → different atmospheric densities</td></tr>
+        <tr><td>eccentricity</td><td>9.5%</td><td>Oval orbits dip lower (more drag) than circular ones</td></tr>
+        <tr><td>perigee_km</td><td>9.1%</td><td>Lower perigee = more atmosphere = faster decay</td></tr>
+        <tr><td>apogee_km</td><td>3.9%</td><td>Highest point of orbit</td></tr>
+        <tr><td>mean_motion</td><td>2.4%</td><td>How fast it orbits → related to altitude</td></tr>
+        <tr><td>Others</td><td>&lt;3%</td><td>Supporting features</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box">
+      <div class="label">Why is inclination #1?</div>
+      "A satellite at high inclination (near-polar) passes through the dense equatorial atmosphere at a more oblique angle and spends more time over higher-latitude regions where density gradients differ. This affects how consistently drag acts on it across every orbit."
+    </div>
+  </div>
+
+</div>
+
+<!-- Viva Q&A -->
+<div style="margin-bottom:20px">
+  <div class="card red">
+    <h2><span class="icon">🎤</span> Top 10 Viva Questions — Read These the Night Before</h2>
+    <div class="grid" style="margin-top:10px; gap:16px">
+      <div>
+        <div class="answer-q">
+          <div class="q">Q1: What is the problem your project is solving?</div>
+          <div class="a">Satellites in low orbit experience air drag and slowly fall. Predicting exactly when they will fall is important for safety (avoiding collisions with space debris) and for managing satellite end-of-life. Pure physics formulas are inaccurate, so we used machine learning on historical data to predict orbital lifetime better.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q2: Why doesn't pure physics work well?</div>
+          <div class="a">The physics formula assumes a fixed, static atmosphere. But Earth's upper atmosphere expands and contracts with the Sun's 11-year solar activity cycle. When solar activity is high, the atmosphere is much denser at a given altitude, causing faster decay. The physics model can't account for this, giving a negative R² score.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q3: What is R² and what does yours mean?</div>
+          <div class="a">R² measures how much of the variation in lifetime our model explains. Our Random Forest achieved R² = 0.5133, meaning it explains about 51% of the variation. The physics model got R² = -1.12, which means it performed worse than just predicting the average lifetime for every satellite.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q4: Which model worked best and why?</div>
+          <div class="a">Random Forest was best with R² = 0.5133 and MAE = 1,804 days. It works by creating 200 different decision trees on random subsets of data and averaging their predictions. It handles non-linear relationships well and is resistant to overfitting, making it ideal when the relationship between orbit parameters and lifetime is complex.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q5: What is Cross-Validation and why did you use it?</div>
+          <div class="a">Cross-validation (5-fold) splits training data into 5 parts, trains on 4 parts and tests on 1, repeats 5 times, and averages the scores. We used it to make sure our model wasn't just lucky on one particular test split. Our Random Forest CV R² = 0.47 ± 0.11, which closely matches the test R² = 0.51, confirming the result is reliable.</div>
+        </div>
+      </div>
+      <div>
+        <div class="answer-q">
+          <div class="q">Q6: Why is inclination the most important feature (68.2%)?</div>
+          <div class="a">Inclination determines the latitudes the satellite passes over. High-inclination (polar) orbits pass through different atmospheric density zones than equatorial orbits. Different latitudes have different solar heating levels and atmospheric density gradients. This significantly affects how consistently drag acts on the satellite over its entire lifetime.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q7: Where did your data come from?</div>
+          <div class="a">Two public datasets: (1) CelesTrak SATCAT — a publicly maintained database by Dr. T.S. Kelso with historical TLE data and decay records for thousands of satellites. (2) UCS Satellite Database by the Union of Concerned Scientists, which has metadata about active satellites like launch mass, owner country, and purpose. We merged them using NORAD catalog IDs.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q8: What is a TLE and why is it important?</div>
+          <div class="a">TLE stands for Two-Line Element Set. It's a standardized 2-line format used by NASA, NORAD, and space agencies worldwide to describe a satellite's orbit at a specific moment in time. It encodes parameters like inclination, eccentricity, mean motion, and drag coefficient. We used the Python library Skyfield to parse TLEs and extract orbital data.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q9: Why is predicting satellite decay practically important?</div>
+          <div class="a">Three reasons: (1) Safety — uncontrolled re-entry of large satellites can pose risks to people on the ground. (2) Collision avoidance — dead satellites are space debris; knowing when they'll fall helps avoid collisions with active satellites. (3) Regulations — the FCC requires satellites to de-orbit within 5 years of end-of-life; operators need accurate lifetime predictions to plan this.</div>
+        </div>
+        <div class="answer-q">
+          <div class="q">Q10: What would you do to improve the model?</div>
+          <div class="a">Several things: (1) Include real-time solar flux index (F10.7) data to account for the solar cycle's effect on atmospheric density. (2) Add more satellites to the training dataset. (3) Try neural networks or LSTM models for time-series prediction of altitude loss. (4) Use more precise drag coefficient data (Cd × Area/Mass) instead of estimated values.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Reference -->
+<div class="grid-3">
+  <div class="card">
+    <h2><span class="icon">🔢</span> Numbers to Remember</h2>
+    <table>
+      <tr><td>Training satellites</td><td><strong>796</strong></td></tr>
+      <tr><td>Test satellites</td><td><strong>200</strong></td></tr>
+      <tr><td>Active predictions</td><td><strong>300</strong></td></tr>
+      <tr><td>Features used</td><td><strong>12</strong></td></tr>
+      <tr><td>Best MAE</td><td><strong>1,804.8 days</strong></td></tr>
+      <tr><td>Best R²</td><td><strong>0.5133</strong></td></tr>
+      <tr><td>Error reduction</td><td><strong>47.3%</strong></td></tr>
+      <tr><td>Physics R²</td><td><strong>-1.1246</strong></td></tr>
+      <tr><td>RF trees</td><td><strong>200</strong></td></tr>
+      <tr><td>CV folds</td><td><strong>5</strong></td></tr>
+      <tr><td>Top feature</td><td><strong>inclination (68.2%)</strong></td></tr>
+    </table>
+  </div>
+  <div class="card teal">
+    <h2><span class="icon">🗂️</span> Files You'll Show in Demo</h2>
+    <div class="term">
+      <div class="name">master_satellite_orbit_decay.ipynb</div>
+      <div class="def">Main Jupyter notebook — shows all 3 phases with code, graphs, and outputs. This is the live demo.</div>
+    </div>
+    <div class="term">
+      <div class="name">Research_Paper_Satellite_Orbit_Decay.docx</div>
+      <div class="def">20-mark deliverable. A structured research paper with abstract, methods, results table, and references.</div>
+    </div>
+    <div class="term">
+      <div class="name">Presentation_and_Viva_Guide.docx</div>
+      <div class="def">10-mark deliverable. Contains PPT outline, presentation notes, and 20 viva questions with answers.</div>
+    </div>
+    <div class="term">
+      <div class="name">models/ folder</div>
+      <div class="def">Contains .pkl files of trained Random Forest, XGBoost, and Linear Regression models (pre-trained, reusable).</div>
+    </div>
+    <div class="term">
+      <div class="name">reports/figures/</div>
+      <div class="def">20 PNG charts and graphs auto-generated from the notebook. Can be directly used in PPT slides.</div>
+    </div>
+  </div>
+  <div class="card orange">
+    <h2><span class="icon">💡</span> Smart Things to Say in Viva</h2>
+    <div class="term">
+      <div class="def">✅ "We used 5-fold cross-validation to ensure our results are reliable and not just a lucky test split."</div>
+    </div>
+    <div class="term">
+      <div class="def">✅ "The negative R² of the physics model proves that static atmospheric density models fail over multi-year prediction horizons — this was our core motivation for using ML."</div>
+    </div>
+    <div class="term">
+      <div class="def">✅ "We used a SimpleImputer with median strategy to handle missing values in the launch_mass_kg column, which had around 200 missing entries."</div>
+    </div>
+    <div class="term">
+      <div class="def">✅ "Orbital inclination dominates feature importance at 68.2% because it determines which atmospheric density zones the satellite passes through across its entire lifetime."</div>
+    </div>
+    <div class="term">
+      <div class="def">✅ "We saved the trained model as a .pkl file using joblib, so it can be loaded and used for predictions without re-training."</div>
+    </div>
+    <div class="term">
+      <div class="def">✅ "For future work, we would incorporate real-time solar flux (F10.7 index) data to account for the solar cycle's effect on atmospheric density — this is the biggest remaining source of error."</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  📡 Satellite Orbit Decay Analysis — 3rd Semester CS Project | All the best for your submission! 🚀
+</div>
+
+</body>
+</html>
+

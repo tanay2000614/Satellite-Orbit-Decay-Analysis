@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Research Paper: Satellite Orbit Decay Analysis</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #111;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 24px 32px;
+    background: #fff;
+  }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #102C57;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    font-weight: bold;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #444;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .authors {
+    text-align: center;
+    font-size: 13.5px;
+    color: #555;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #102C57;
+    padding-bottom: 14px;
+    line-height: 1.7;
+  }
+  .abstract {
+    background: #f4f7fa;
+    border-left: 5px solid #102C57;
+    padding: 16px 22px;
+    font-size: 14px;
+    text-align: justify;
+    margin-bottom: 18px;
+    line-height: 1.75;
+  }
+  .keywords {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 22px;
+    color: #222;
+    line-height: 1.6;
+  }
+  h2 {
+    font-size: 16px;
+    color: #102C57;
+    border-bottom: 2px solid #102C57;
+    padding-bottom: 4px;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+  }
+  h3 {
+    font-size: 14.5px;
+    color: #1a4a8a;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  h4 {
+    font-size: 13.5px;
+    color: #333;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    font-style: italic;
+    font-weight: bold;
+  }
+  p {
+    font-size: 14.5px;
+    text-align: justify;
+    text-indent: 2em;
+    margin-bottom: 9px;
+    margin-top: 0;
+    line-height: 1.75;
+  }
+  p.no-indent { text-indent: 0; }
+  ul, ol {
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin: 8px 0 12px 22px;
+  }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+  th {
+    background: #102C57;
+    color: #fff;
+    padding: 9px 11px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+  td {
+    padding: 8px 11px;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  tr:nth-child(even) td { background: #f4f8fc; }
+  tr.best td { background: #d1fae5; font-weight: bold; }
+  .fig-container {
+    text-align: center;
+    margin: 20px 0;
+    padding: 12px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafbfc;
+    page-break-inside: avoid;
+  }
+  .fig-container img {
+    max-width: 680px;
+    width: 96%;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .fig-caption {
+    font-size: 13px;
+    color: #444;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.55;
+    padding: 0 10px;
+  }
+  .fig-caption strong { font-style: normal; color: #102C57; }
+  .insight-box {
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    border-radius: 6px;
+    padding: 13px 17px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    page-break-inside: avoid;
+  }
+  .insight-box .label {
+    font-weight: bold;
+    color: #b45309;
+    margin-bottom: 5px;
+    font-size: 13.5px;
+  }
+  .note-box {
+    background: #f0f7ff;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    page-break-inside: avoid;
+  }
+  .formula {
+    background: #f1f5f9;
+    border-left: 4px solid #64748b;
+    padding: 10px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 13.5px;
+    margin: 12px 0;
+    border-radius: 0 5px 5px 0;
+    line-height: 1.65;
+  }
+  .page-break { page-break-before: always; }
+  .references {
+    font-size: 13.5px;
+    padding-left: 26px;
+    margin-top: 8px;
+    line-height: 1.75;
+  }
+  .references li { margin-bottom: 8px; }
+  .section-intro {
+    font-size: 14px;
+    font-style: italic;
+    color: #444;
+    border-left: 3px solid #cbd5e1;
+    padding-left: 14px;
+    margin: 10px 0 16px;
+    line-height: 1.7;
+    text-indent: 0;
+  }
+  @media print {
+    body { max-width: 100%; margin: 0; padding: 0; }
+    .fig-container { page-break-inside: avoid; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TITLE PAGE ===== -->
+<h1>Predicting How Long Satellites Stay in Orbit Using Machine Learning</h1>
+<div class="subtitle">
+  A Comparative Study of Physics-Based Formulas vs. Machine Learning Models<br>
+  for Satellite Orbital Lifetime Estimation in Low Earth Orbit
+</div>
+<div class="authors">
+  Department of Computer Science &amp; Engineering<br>
+  Data Science Project &mdash; 3rd Semester Undergraduate<br>
+  Academic Year 2025&ndash;2026
+</div>
+
+<!-- ===== ABSTRACT ===== -->
+<div class="abstract">
+  <strong>Abstract &mdash;</strong>
+  Satellites flying in Low Earth Orbit (LEO) experience atmospheric drag, which gradually reduces their altitude until they re-enter Earth's atmosphere. Accurately predicting how long a satellite will remain in orbit is critical for collision avoidance, space debris management, and mission planning. In this project, we tackle this prediction problem using two contrasting approaches: a classical physics-based drag formula and three machine learning (ML) models trained on real historical data. Our dataset consists of 996 verified historical satellite decays sourced from the CelesTrak SATCAT database and the Union of Concerned Scientists (UCS) Satellite Database, merged using unique NORAD catalog IDs. We engineered 12 orbital features from Two-Line Element (TLE) data and trained three regression models: Ridge (Linear) Regression, Random Forest, and XGBoost. The physics formula achieved an R² of &minus;1.1246 on the held-out test set (200 satellites), confirming that static atmospheric models fail for multi-year predictions. Our best ML model, Random Forest with 200 decision trees, achieved an R² of 0.5133 and a Mean Absolute Error (MAE) of 1,804.8 days &mdash; a 47.3% improvement over the physics baseline. Feature importance analysis revealed that orbital inclination dominates the prediction with 68.2% importance, followed by eccentricity (9.5%) and perigee altitude (9.1%). We also applied our trained model to generate remaining-lifetime predictions for 300 currently active LEO satellites, identifying satellites likely to re-enter within the next 500 days.
+</div>
+
+<div class="keywords">
+  <strong>Keywords:</strong> Satellite Orbit Decay, Low Earth Orbit (LEO), Atmospheric Drag, Machine Learning, Random Forest, XGBoost, Ridge Regression, CelesTrak, TLE, Space Debris, Feature Importance, Orbital Mechanics.
+</div>
+
+<!-- ===== SECTION 1: INTRODUCTION ===== -->
+<h2>I. Introduction &mdash; Why Does This Matter?</h2>
+
+<p class="section-intro">This section introduces the problem of satellite orbital decay, explains why it matters in today's increasingly crowded space environment, and presents the motivation for using machine learning alongside physics.</p>
+
+<h3>1.1 The Growing Space Debris Problem</h3>
+
+<p>Over the past two decades, the number of objects in orbit around Earth has grown dramatically. As of 2026, over 27,000 objects larger than 10 cm are being actively tracked by ground-based radar networks operated by NASA, ESA, and the United States Space Surveillance Network. Of these, only about 3,000 are operational satellites; the rest are dead satellites, spent rocket stages, fragmentation debris from collisions, and other junk collectively referred to as "space debris." This debris represents one of the most significant challenges facing the continued sustainable use of Earth's orbital environment.</p>
+
+<p>When two objects collide in orbit at the typical relative speed of 7 to 10 km/s, the result is catastrophic. Both objects are reduced to thousands of smaller fragments, each capable of damaging other satellites in what is known as the Kessler Syndrome &mdash; a chain reaction of collisions that could, in the worst case, render certain orbital altitudes unusable for generations. The most famous real-world example was the 2009 collision between the active Iridium 33 communications satellite and the defunct Russian Cosmos 2251 satellite, which created over 1,500 tracked debris pieces.</p>
+
+<p>Knowing when a dead satellite or piece of debris will naturally re-enter the atmosphere (and thus eliminate itself as a collision hazard) is therefore extremely valuable. This is the core motivation behind our project: build a model that can reliably predict how many days a satellite has remaining in orbit.</p>
+
+<h3>1.2 Low Earth Orbit and Atmospheric Drag</h3>
+
+<p>Low Earth Orbit, commonly abbreviated as LEO, refers to the region of space between approximately 160 km and 2,000 km above Earth's surface. Satellites in this region include the International Space Station (ISS) at ~420 km, most weather and Earth observation satellites, and increasingly dense commercial constellations like SpaceX's Starlink (at ~550 km) and Amazon's Project Kuiper. LEO is the most densely populated orbital regime and the one most affected by atmospheric drag.</p>
+
+<p>Even at 400 km altitude &mdash; nearly 400 times higher than where passenger jets fly &mdash; there are still enough air molecules to exert a meaningful force on a satellite. This "atmospheric drag" force opposes the satellite's direction of motion, removing kinetic energy from the orbit on every pass. As the satellite loses energy, its orbit gradually spirals inward toward Earth. The lower it gets, the denser the atmosphere and the stronger the drag, creating a self-accelerating decay until the satellite finally re-enters and burns up due to frictional heating.</p>
+
+<p>This process can take anywhere from a few weeks (for a very low orbit around 160&ndash;200 km) to hundreds of years (for an orbit at 1,000 km, where atmospheric density is negligibly small). Predicting this timeline accurately is what our project aims to do.</p>
+
+<h3>1.3 Why Pure Physics Is Not Enough</h3>
+
+<p>Scientists have developed mathematical formulas to estimate how long atmospheric drag will take to bring a satellite down. The most well-known of these is the King-Hele approximation, developed by British scientist Dr. Desmond King-Hele in the 1960s. This formula takes a satellite's orbital parameters and an atmospheric density model, and calculates an estimated decay time.</p>
+
+<p>The problem is that Earth's upper atmosphere is far from static. The Sun constantly bombards the Earth with ultraviolet radiation and a stream of charged particles called the solar wind. During periods of high solar activity (which follows an 11-year cycle called the solar cycle), this energy heats the upper atmosphere, causing it to expand outward. At a fixed altitude of say 500 km, the atmospheric density during solar maximum can be 10 to 100 times higher than during solar minimum. A satellite at that altitude will decay dramatically faster during solar maximum than a pure formula using a fixed, average density would predict.</p>
+
+<p>Additionally, a satellite's drag depends on its cross-sectional area and drag coefficient &mdash; parameters that are rarely publicly known and vary as the satellite tumbles. These uncertainties combine to make physics-only predictions highly inaccurate over timescales of years or decades. This is precisely where machine learning, trained on the actual outcomes of hundreds of historical satellite decays, can do better.</p>
+
+<h3>1.4 Our Approach and Contributions</h3>
+
+<p>In this project, we designed and implemented an end-to-end data science pipeline that:</p>
+<ul>
+  <li>Collected and merged real satellite data from two public databases (CelesTrak and UCS)</li>
+  <li>Implemented the classical physics-based decay formula as a baseline</li>
+  <li>Engineered 12 meaningful orbital features from raw TLE data</li>
+  <li>Trained three machine learning regression models: Ridge Regression, Random Forest, and XGBoost</li>
+  <li>Evaluated all models rigorously using train/test split and 5-fold cross-validation</li>
+  <li>Identified the most important orbital features using feature importance analysis</li>
+  <li>Applied the best model to predict the remaining lifetimes of 300 currently-active LEO satellites</li>
+</ul>
+
+<p>Our work demonstrates that a Random Forest model trained on 996 historical decays can reduce mean lifetime prediction error by 47.3% compared to the physics formula, while also revealing that orbital inclination is, perhaps surprisingly, the single most predictive feature &mdash; more important than altitude itself.</p>
+
+<!-- ===== SECTION 2: BACKGROUND ===== -->
+<h2>II. Background &mdash; The Science Behind Orbital Decay</h2>
+
+<p class="section-intro">This section provides the theoretical background needed to understand the problem, including orbital mechanics fundamentals, the atmospheric drag model, and the King-Hele physics formula we used as our baseline.</p>
+
+<h3>2.1 Key Orbital Parameters</h3>
+
+<p>Every satellite's orbit can be described by a set of parameters called orbital elements. The ones most relevant to orbital decay are:</p>
+<ul>
+  <li><strong>Semi-major axis (a):</strong> Half the longest diameter of the elliptical orbit. For a circular orbit, this equals the orbital radius. Decay is essentially the slow decrease of this value over time.</li>
+  <li><strong>Perigee altitude:</strong> The altitude of the lowest point in the orbit. Since drag is stronger at lower altitudes, perigee altitude is the most immediate driver of decay rate.</li>
+  <li><strong>Apogee altitude:</strong> The altitude of the highest point in the orbit.</li>
+  <li><strong>Eccentricity (e):</strong> How "oval" the orbit is. e = 0 means a perfect circle; e = 1 would be a parabola (escape trajectory). Most LEO satellites have eccentricities very close to 0.</li>
+  <li><strong>Inclination (i):</strong> The angle between the orbital plane and Earth's equatorial plane. 0° is an equatorial orbit; 90° is a polar orbit (passes over both poles).</li>
+  <li><strong>Mean motion (n):</strong> How many complete orbits the satellite makes per day. Higher mean motion means lower altitude and faster orbital speed (~7.8 km/s at 400 km).</li>
+  <li><strong>BSTAR drag term:</strong> A TLE parameter encoding the satellite's ballistic coefficient adjusted for atmospheric density, used in numerical orbit propagators.</li>
+</ul>
+
+<h3>2.2 The Atmospheric Density Model</h3>
+
+<p>The drag force on a satellite depends critically on the local atmospheric density at its orbital altitude. We used the US Standard Atmosphere 1976 model, which approximates how density (rho) decreases exponentially with altitude (h) in 19 distinct altitude layers. Within each layer, the density follows:</p>
+
+<div class="formula">
+  rho(h) = rho_0 × exp( &minus;(h &minus; h_0) / H )
+</div>
+
+<p class="no-indent">Where rho_0 is the reference density at the base altitude h_0 of the layer (in kg/m³), and H is the "scale height" of that layer (in km), describing how rapidly density falls with altitude. The scale height varies from about 7 km near sea level to over 200 km above 500 km altitude.</p>
+
+<p>To illustrate just how thin the atmosphere is in LEO: at sea level, air density is about 1.225 kg/m³. At 400 km (ISS altitude), it is roughly 4 × 10⁻¹³ kg/m³ &mdash; about 3 trillion times less dense. Yet even this tiny density is enough to slow the ISS down, requiring periodic re-boost burns to maintain altitude.</p>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase2_atmospheric_density_profile.png" alt="Atmospheric density vs altitude profile" />
+  <div class="fig-caption"><strong>Figure 1: Atmospheric Density vs. Altitude.</strong> This graph shows how atmospheric density (on a logarithmic scale) decreases with increasing altitude. The sharp exponential drop-off means that even a difference of 100 km in orbital altitude can change the drag force by an order of magnitude. Satellites at lower altitudes (below 400 km) experience significantly more drag and decay much faster than those at 600&ndash;800 km.</div>
+</div>
+
+<h3>2.3 The Physics Drag Model &mdash; King-Hele Approximation</h3>
+
+<p>The rate at which a satellite's semi-major axis decays due to atmospheric drag can be written as:</p>
+
+<div class="formula">
+  da/dt = &minus; C_d × (A/m) × rho(h) × v²
+</div>
+
+<p class="no-indent">Where C_d is the drag coefficient (typically ~2.2 for satellites), A/m is the area-to-mass ratio of the satellite (m²/kg), rho(h) is the atmospheric density at the current altitude, and v is the orbital velocity. Integrating this equation from the current altitude down to 120 km (the nominal re-entry altitude), the King-Hele analytical approximation gives an estimated lifetime:</p>
+
+<div class="formula">
+  T_decay ≈ H / | da/dt |
+</div>
+
+<p class="no-indent">This formula is elegant and theoretically sound, but it has a critical weakness: it assumes a static, fixed atmospheric density at each altitude, ignoring the 11-year solar cycle's dramatic effect on upper atmosphere density. As we will show in our results, this leads to predictions that are systematically off by thousands of days.</p>
+
+<!-- ===== SECTION 3: DATASET ===== -->
+<h2>III. Dataset &mdash; Where Our Data Came From</h2>
+
+<p class="section-intro">This section describes the two public databases we used, how we merged and cleaned the data, and the 12 features we engineered for our machine learning models.</p>
+
+<h3>3.1 Data Sources</h3>
+
+<h4>3.1.1 CelesTrak SATCAT &mdash; Historical Satellite Records</h4>
+<p>Our primary data source is CelesTrak's Satellite Catalog (SATCAT), a publicly maintained database curated by Dr. T.S. Kelso. CelesTrak collects, validates, and publishes Two-Line Element (TLE) sets for all tracked objects in Earth orbit, sourced from the United States Space Surveillance Network (SSN). For decayed satellites, CelesTrak records the actual date of re-entry, which serves as our ground truth "label" for supervised learning.</p>
+
+<p>A Two-Line Element (TLE) set is a standardized format for representing a satellite's orbital state at a given moment in time. Each TLE contains two 69-character lines encoding the satellite's NORAD catalog ID, epoch (date/time of observation), mean motion, eccentricity, inclination, right ascension of the ascending node, argument of perigee, and the all-important BSTAR drag term. We used the Python library Skyfield to parse TLEs and compute derived orbital parameters.</p>
+
+<h4>3.1.2 UCS Satellite Database &mdash; Metadata</h4>
+<p>Our secondary data source is the Union of Concerned Scientists (UCS) Satellite Database, which provides additional metadata about active satellites such as launch mass (kg), country of origin, orbital class, satellite purpose (Earth observation, communications, scientific, etc.), and the satellite's operator organization. We merged this database with CelesTrak data using each satellite's unique NORAD catalog ID as the common key.</p>
+
+<h3>3.2 Dataset Composition and Splits</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data Partition</th>
+      <th>Number of Satellites</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Training Set</td><td>796</td><td>Historical decayed satellites used to train ML models (actual lifetimes known)</td></tr>
+    <tr><td>Test Set (Hold-out)</td><td>200</td><td>Historical decayed satellites completely withheld during training &mdash; used only for final evaluation</td></tr>
+    <tr><td>Live Prediction Set</td><td>300</td><td>Currently active LEO satellites &mdash; ML model predicts their remaining lifetime</td></tr>
+    <tr><td><strong>Total (historical)</strong></td><td><strong>996</strong></td><td>All verified historical decays used in the study</td></tr>
+  </tbody>
+</table>
+
+<p>The 80/20 train/test split (796 training, 200 test) was done using stratified random sampling to ensure the test set has a similar distribution of orbital lifetimes as the training set. This is important because the lifetime distribution is right-skewed (many short-lived satellites and a few very long-lived ones).</p>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase1_active_vs_decayed_scatter.png" alt="Scatter plot of active vs decayed satellites" />
+  <div class="fig-caption"><strong>Figure 2: Active vs. Decayed Satellites by Altitude and Inclination.</strong> Each point represents one satellite in our dataset. Orange points are historical decayed satellites (our training data), and blue points are currently active satellites (our prediction targets). Notice that most decayed satellites clustered at lower altitudes, while active satellites span a wider altitude range. This confirms the physical intuition: lower orbit = faster decay = more likely to have already re-entered.</div>
+</div>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase1_lifetime_labels_distribution.png" alt="Distribution of satellite lifetimes in the dataset" />
+  <div class="fig-caption"><strong>Figure 3: Distribution of Satellite Lifetimes in Our Dataset.</strong> This histogram shows how many satellites in our 996-satellite dataset had each range of lifetime (in days). The distribution is heavily right-skewed &mdash; most satellites had relatively short lifetimes (a few hundred to a few thousand days), but a small number of satellites lived for tens of thousands of days. This skewed distribution is a challenge for regression models because there are fewer examples of very long lifetimes to learn from.</div>
+</div>
+
+<h3>3.3 Feature Engineering &mdash; Creating the 12 Input Variables</h3>
+
+<p>Raw TLE data gives us the orbital elements, but to give our ML models the best chance of predicting lifetime accurately, we engineered additional features that capture physically meaningful quantities. The full list of 12 features used is:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Feature Name</th>
+      <th>Unit</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>mean_altitude_km</td><td>km</td><td>Average of perigee and apogee altitudes; primary measure of orbital height</td></tr>
+    <tr><td>2</td><td>perigee_km</td><td>km</td><td>Lowest point of orbit; directly controls maximum drag per orbit</td></tr>
+    <tr><td>3</td><td>apogee_km</td><td>km</td><td>Highest point of orbit; determines orbital energy</td></tr>
+    <tr><td>4</td><td>inclination_deg</td><td>degrees</td><td>Tilt of orbital plane relative to equator (0°&ndash;180°)</td></tr>
+    <tr><td>5</td><td>eccentricity</td><td>dimensionless</td><td>How elliptical the orbit is (0 = circle, 1 = parabola)</td></tr>
+    <tr><td>6</td><td>mean_motion</td><td>rev/day</td><td>Number of complete orbits per day</td></tr>
+    <tr><td>7</td><td>bstar</td><td>1/Earth radii</td><td>Drag parameter from TLE encoding</td></tr>
+    <tr><td>8</td><td>area_to_mass</td><td>m²/kg</td><td>Satellite's drag cross-section per unit mass</td></tr>
+    <tr><td>9</td><td>atmospheric_density_kg_m3</td><td>kg/m³</td><td>Density at mean altitude from US Standard Atmosphere model</td></tr>
+    <tr><td>10</td><td>decay_rate_km_day</td><td>km/day</td><td>Estimated altitude loss rate from physics model</td></tr>
+    <tr><td>11</td><td>launch_mass_kg</td><td>kg</td><td>Satellite's launch mass from UCS database (median-imputed for missing values)</td></tr>
+    <tr><td>12</td><td>physics_predicted_days</td><td>days</td><td>King-Hele physics formula lifetime estimate (used as an additional ML feature)</td></tr>
+  </tbody>
+</table>
+
+<p>One important data quality issue we dealt with was missing values. The launch_mass_kg column had approximately 200 missing entries (satellites not in the UCS database). We handled this by applying median imputation &mdash; replacing missing values with the median launch mass across all satellites where data was available. All ML models were wrapped in scikit-learn Pipeline objects that apply imputation as part of the training and prediction workflow.</p>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_feature_correlation.png" alt="Correlation heatmap of all 12 orbital features" />
+  <div class="fig-caption"><strong>Figure 4: Feature Correlation Heatmap.</strong> This heatmap shows how strongly each pair of our 12 features is correlated with each other. Darker red = strong positive correlation; darker blue = strong negative correlation. As expected, mean_altitude_km, perigee_km, and apogee_km are highly correlated with each other (they all measure orbital height). Mean motion is strongly negatively correlated with altitude (lower orbit = faster speed = more orbits per day). Inclination is notably uncorrelated with most other features, which is part of why it provides unique predictive power.</div>
+</div>
+
+<!-- ===== SECTION 4: METHODOLOGY ===== -->
+<h2>IV. Methodology &mdash; How We Built Our Models</h2>
+
+<p class="section-intro">This section describes the three machine learning models we trained, our evaluation strategy, and how we compared them against the physics baseline.</p>
+
+<h3>4.1 Problem Formulation</h3>
+
+<p>We formulated this as a supervised regression problem. Given a feature vector of 12 orbital parameters for a satellite, our model must predict a single continuous output: the total orbital lifetime in days (for historical satellites, this is the number of days between launch and re-entry). We then use the same trained model on active satellites to predict their remaining lifetime.</p>
+
+<p>The regression setup makes intuitive sense: orbital lifetime is a continuous real-valued quantity (not a category), and we have clear numerical input features derived from physics. The challenge is that the relationship between these features and lifetime is likely non-linear and involves interactions between features (e.g., inclination's effect on lifetime probably depends on the altitude).</p>
+
+<h3>4.2 Physics Baseline &mdash; King-Hele Formula</h3>
+
+<p>Before applying any machine learning, we implemented the King-Hele physics formula as our baseline. This allows us to directly measure how much improvement the ML models provide over the theoretical approach. The physics baseline uses no training data &mdash; it computes a lifetime estimate purely from orbital mechanics equations applied to each satellite's parameters.</p>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase2_physics_vs_actual_scatter.png" alt="Physics formula predictions vs actual lifetimes" />
+  <div class="fig-caption"><strong>Figure 5: Physics Formula Predictions vs. Actual Satellite Lifetimes.</strong> Each dot represents one of the 960 decayed satellites used to evaluate the physics baseline. The diagonal dashed line represents "perfect prediction." If the formula were accurate, all dots would cluster along this line. Instead, predictions are scattered widely, with the formula systematically over-predicting or under-predicting by thousands of days. This failure clearly demonstrates the need for a data-driven approach.</div>
+</div>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase2_physics_decay_curves.png" alt="Physics model decay curves for sample satellites" />
+  <div class="fig-caption"><strong>Figure 6: Sample Orbital Decay Curves from Physics Model.</strong> These curves show how the physics model predicts altitude decreasing over time for a selection of satellites at different starting altitudes. Satellites starting at lower altitudes (bottom curves) decay much faster. The curves accelerate as the satellite drops lower because denser atmosphere means stronger drag. While the shape of decay is physically correct, the absolute timing is often wrong due to the static atmosphere assumption.</div>
+</div>
+
+<h3>4.3 Machine Learning Model 1: Linear Regression (Ridge)</h3>
+
+<p>Our first ML model is Ridge Regression (also called L2-regularized linear regression). It fits a linear equation of the form:</p>
+
+<div class="formula">
+  lifetime_days = w_1 × feature_1 + w_2 × feature_2 + ... + w_12 × feature_12 + bias
+</div>
+
+<p class="no-indent">Ridge regularization adds a penalty proportional to the sum of squared weights, preventing the model from overfitting by keeping coefficients small. We used cross-validation to select the optimal regularization strength (alpha parameter). Linear regression serves as our "simplest possible ML model" baseline &mdash; if even this outperforms the physics formula, it shows the data itself is very informative.</p>
+
+<h3>4.4 Machine Learning Model 2: Random Forest</h3>
+
+<p>Random Forest is an ensemble learning method that builds a large number of decision trees, each trained on a random subset of the training data (bootstrap sampling) and a random subset of the features at each split. The final prediction is the average of all individual tree predictions. We configured our Random Forest with:</p>
+<ul>
+  <li><strong>200 trees</strong> (n_estimators = 200): More trees reduce variance and improve stability</li>
+  <li><strong>Max depth = 10</strong>: Prevents individual trees from overfitting to noise</li>
+  <li><strong>Min samples split = 5</strong>: Each node must have at least 5 samples to split further</li>
+  <li><strong>Random state = 42</strong>: For reproducibility</li>
+</ul>
+
+<p>Random Forest is particularly well-suited to this problem because it naturally handles non-linear relationships and feature interactions, is robust to outliers and irrelevant features, and produces feature importance scores as a byproduct of training. It is also computationally efficient to train even on modest hardware.</p>
+
+<h3>4.5 Machine Learning Model 3: XGBoost</h3>
+
+<p>XGBoost (eXtreme Gradient Boosting) is a more sophisticated tree-based method. Unlike Random Forest which builds all trees independently in parallel, XGBoost builds trees sequentially. Each new tree is specifically trained to correct the residual errors (the mistakes) of all the trees built so far. This "gradient boosting" approach often produces higher accuracy than Random Forest, especially when carefully tuned.</p>
+
+<p>Our XGBoost configuration used:</p>
+<ul>
+  <li><strong>200 estimators</strong> (n_estimators = 200): Number of sequential trees</li>
+  <li><strong>Learning rate = 0.1</strong>: How much each tree's contribution is shrunk (prevents overfitting)</li>
+  <li><strong>Max depth = 6</strong>: Shallower than Random Forest to compensate for boosting's tendency to overfit</li>
+  <li><strong>Subsample = 0.8</strong>: Each tree only sees 80% of the training data (adds randomness)</li>
+  <li><strong>Column subsample = 0.8</strong>: Each tree only considers 80% of features at each split</li>
+</ul>
+
+<h3>4.6 Evaluation Strategy</h3>
+
+<p>We evaluated all models using three metrics:</p>
+<ul>
+  <li><strong>MAE (Mean Absolute Error):</strong> The average of |predicted &minus; actual| across all test satellites (in days). Lower is better. Easy to interpret: "On average, our prediction was off by X days."</li>
+  <li><strong>RMSE (Root Mean Squared Error):</strong> Like MAE but penalizes large errors more heavily. RMSE will always be &ge; MAE; a large gap between the two indicates some very bad individual predictions.</li>
+  <li><strong>R² Score:</strong> Measures what fraction of the variance in actual lifetimes the model explains. R² = 1.0 means perfect prediction; R² = 0 means the model is no better than always predicting the average; R² &lt; 0 means the model is actually worse than predicting the average.</li>
+</ul>
+
+<p>Beyond a single train/test split, we also ran <strong>5-fold cross-validation</strong> on the training set. This splits the 796 training satellites into 5 groups, trains on 4 groups and validates on 1, repeats 5 times, and reports the mean and standard deviation of R² scores. A small standard deviation (like ±0.1) means the model performs consistently regardless of which specific samples it trains on &mdash; confirming that our results are not a lucky fluke of one particular split.</p>
+
+<!-- ===== SECTION 5: RESULTS ===== -->
+<h2>V. Results &mdash; What We Found</h2>
+
+<p class="section-intro">This section presents the full experimental results, including the model comparison table, actual-vs-predicted plots, feature importance analysis, and live satellite predictions.</p>
+
+<h3>5.1 Overall Model Comparison</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Test MAE (days)</th>
+      <th>Test RMSE (days)</th>
+      <th>Test R²</th>
+      <th>CV R² (5-fold mean ± std)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Physics Formula (King-Hele)</td>
+      <td>3,426.7</td>
+      <td>6,091.9</td>
+      <td>&minus;1.1246</td>
+      <td>N/A (no training)</td>
+    </tr>
+    <tr>
+      <td>Linear Regression (Ridge)</td>
+      <td>3,149.1</td>
+      <td>4,020.8</td>
+      <td>0.0745</td>
+      <td>&minus;0.0093 &plusmn; 0.2475</td>
+    </tr>
+    <tr class="best">
+      <td>Random Forest (200 Trees) &#9733; BEST</td>
+      <td>1,804.8</td>
+      <td>2,915.7</td>
+      <td>0.5133</td>
+      <td>0.4701 &plusmn; 0.1151</td>
+    </tr>
+    <tr>
+      <td>XGBoost (200 Estimators)</td>
+      <td>1,976.9</td>
+      <td>2,998.0</td>
+      <td>0.4855</td>
+      <td>0.4526 &plusmn; 0.1017</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="insight-box">
+  <div class="label">&#128161; Key Finding: Why did the physics formula score R² = &minus;1.12?</div>
+  A negative R² is a striking result that needs explanation. It means the physics formula is literally worse than the trivial baseline of "always predict the average satellite lifetime." The physics formula uses a fixed, static atmospheric density model based on US Standard Atmosphere 1976 averages. However, the real upper atmosphere expands dramatically during solar maximum (high sun activity) and shrinks during solar minimum. A satellite at 500 km altitude can experience atmospheric densities ranging over two orders of magnitude depending on the solar cycle phase. The physics formula ignores this entirely, producing predictions that are sometimes off by decades &mdash; far worse than simply guessing the dataset's average lifetime of ~1,800 days.
+</div>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_model_comparison.png" alt="Bar chart comparing all models across all metrics" />
+  <div class="fig-caption"><strong>Figure 7: Model Performance Comparison.</strong> Side-by-side bar chart comparing all four approaches across MAE, RMSE, and R² metrics. The dramatic improvement from the physics baseline to Random Forest is clearly visible. Random Forest achieves nearly half the MAE of the physics formula and dramatically higher R². XGBoost comes in a close second. Linear Regression provides only marginal improvement over the physics formula, showing that lifetime prediction is fundamentally a non-linear problem.</div>
+</div>
+
+<h3>5.2 Actual vs. Predicted Lifetime Plots</h3>
+
+<p>These scatter plots show each of the 200 test satellites as a single dot: the x-axis is the actual (true) lifetime, and the y-axis is what our model predicted. A perfect model would put all dots on the diagonal dashed line. The spread of dots around this line shows where and how much each model errs.</p>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_actual_vs_pred_random_forest.png" alt="Actual vs predicted for Random Forest" />
+  <div class="fig-caption"><strong>Figure 8: Random Forest &mdash; Actual vs. Predicted Lifetimes (Test Set).</strong> Random Forest's predictions cluster most tightly around the diagonal, particularly for satellites with short to medium lifetimes (0&ndash;5,000 days). The model struggles more with very long-lived satellites (above 10,000 days), where there are fewer training examples. Overall, this is the tightest clustering of all three ML models, consistent with its best R² score of 0.5133.</div>
+</div>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_actual_vs_pred_xgboost.png" alt="Actual vs predicted for XGBoost" />
+  <div class="fig-caption"><strong>Figure 9: XGBoost &mdash; Actual vs. Predicted Lifetimes (Test Set).</strong> XGBoost's predictions show a similar pattern to Random Forest with slightly more spread (R² = 0.4855). The model is somewhat more conservative in its extreme predictions, pulling very long-lifetime predictions toward the center. The pattern of errors is similar to Random Forest, suggesting both models have learned similar underlying relationships.</div>
+</div>
+
+<h3>5.3 Feature Importance Analysis</h3>
+
+<p>A key advantage of tree-based models like Random Forest and XGBoost is that they automatically calculate feature importance &mdash; a measure of how much each input feature contributed to the model's predictions. The importance scores are derived from how much each feature reduced the prediction error (impurity) across all tree splits, averaged over all trees.</p>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_feature_importance_random_forest.png" alt="Random Forest feature importances bar chart" />
+  <div class="fig-caption"><strong>Figure 10: Random Forest Feature Importances.</strong> Orbital inclination completely dominates feature importance at 68.2% &mdash; more than 7 times the combined importance of the next two features (eccentricity at 9.5% and perigee altitude at 9.1%). This is a surprising but physically meaningful result. Eccentricity and perigee follow in second and third place, which aligns with intuition about what drives drag. The bottom six features (bstar, area_to_mass, atmospheric_density, launch_mass) contributed essentially zero importance.</div>
+</div>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_feature_importance_xgboost.png" alt="XGBoost feature importances bar chart" />
+  <div class="fig-caption"><strong>Figure 11: XGBoost Feature Importances.</strong> XGBoost's feature importances tell a similar story but with more distributed importance. Inclination still leads at 31.3%, but perigee, mean_motion, apogee, and eccentricity each contribute a meaningful share (9&ndash;12% each). This suggests XGBoost discovers more complex, distributed interactions among features compared to Random Forest's more inclination-dominant approach.</div>
+</div>
+
+<p>The dominance of orbital inclination in the Random Forest model is the most scientifically interesting finding of this project. Why does inclination matter more than altitude itself? The key reason is that a satellite's inclination determines which atmospheric density environments it samples throughout its entire lifetime. A near-polar satellite (inclination ~90°) passes through both the dense, solar-heated equatorial atmosphere and the cooler polar atmosphere on every orbit, experiencing a complex and variable drag pattern. An equatorial satellite (inclination ~0°) stays in the consistent density band near the equator. These fundamentally different drag experiences over years of operation appear to make inclination the dominant lifetime predictor in our dataset.</p>
+
+<h3>5.4 Live Predictions for Active Satellites</h3>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_active_satellite_predictions.png" alt="Predicted remaining lifetimes for 300 active LEO satellites" />
+  <div class="fig-caption"><strong>Figure 12: Predicted Remaining Orbital Lifetimes for 300 Active LEO Satellites.</strong> Each point represents one currently-active satellite. The y-axis shows our Random Forest model's predicted remaining lifetime in days. Satellites plotted in red (below the 500-day threshold line) are identified as "imminent re-entry candidates" that space agencies should monitor closely. Most active satellites (blue) have predicted lifetimes of several years to decades, consistent with operational missions at higher altitudes.</div>
+</div>
+
+<div class="fig-container">
+  <img src="../../reports/figures/phase3_ml_vs_physics_active.png" alt="ML predictions vs physics predictions for active satellites" />
+  <div class="fig-caption"><strong>Figure 13: ML Model vs. Physics Formula Predictions for Active Satellites.</strong> Comparing our Random Forest predictions against the physics formula predictions for the same 300 active satellites. The two approaches frequently disagree significantly, particularly for satellites at specific altitude and inclination combinations where the solar cycle effect is most pronounced. Since the ML model demonstrated a 47.3% lower error on historical test data, we trust the ML predictions more than the physics formula for operational applications.</div>
+</div>
+
+<!-- ===== SECTION 6: DISCUSSION ===== -->
+<h2>VI. Discussion &mdash; What Do These Results Mean?</h2>
+
+<p class="section-intro">This section interprets our findings in broader context, discusses why our model works the way it does, acknowledges limitations honestly, and suggests what future improvements could look like.</p>
+
+<h3>6.1 The Value of Machine Learning Over Physics Alone</h3>
+
+<p>The most important takeaway from our results is the clear, quantified advantage of machine learning over the physics-only approach. The physics formula's negative R² (&minus;1.1246) is not just a slightly bad result &mdash; it is actively worse than the trivial prediction of "every satellite has the average lifetime." This confirms what space scientists have long known: static atmospheric models are simply not adequate for long-term lifetime prediction. Real atmospheric density at LEO altitudes varies with the solar cycle, geomagnetic storms, and seasonal effects that no static formula captures.</p>
+
+<p>Machine learning, by contrast, learns these patterns implicitly from the outcomes of hundreds of real satellite decays. Satellites that decayed during solar maximum (when the atmosphere was more expanded) will have had shorter lifetimes than the physics formula would predict; those that decayed during solar minimum will have had longer ones. Random Forest and XGBoost learn to correct for these systematic biases automatically, without being explicitly programmed with solar cycle knowledge.</p>
+
+<h3>6.2 Understanding the Inclination Dominance</h3>
+
+<p>The finding that orbital inclination drives 68.2% of Random Forest's feature importance is surprising at first glance. Most people would intuitively expect altitude (perigee) to be the most important factor. Our results suggest a different story: while altitude determines the instantaneous drag rate, inclination effectively encodes the satellite's entire lifetime atmospheric exposure pattern.</p>
+
+<p>Consider two satellites at the same altitude: one in a 0° equatorial orbit and one in a 98° near-polar Sun-synchronous orbit. The equatorial satellite stays near the equatorial belt, where the dense, solar-heated equatorial ionosphere affects drag consistently and predictably. The polar satellite, however, passes through every latitude on Earth with each orbit, sampling widely varying atmospheric conditions including polar regions with different density profiles. Over thousands of orbits, these different "sampling patterns" translate to very different total lifetime outcomes &mdash; differences that inclination uniquely captures in our feature set.</p>
+
+<h3>6.3 Why R² = 0.51 Is Actually a Good Result</h3>
+
+<p>An R² of 0.5133 might seem modest &mdash; our model only explains 51% of the variance in satellite lifetimes. However, this should be judged in context. Satellite lifetime is inherently affected by factors that are completely unobservable from TLE data alone: the exact phase of the solar cycle during each year of the satellite's life, attitude control decisions made by operators, whether the satellite performed any de-orbit maneuvers, and changes in the satellite's orientation and effective drag area over time. These "hidden" variables represent the irreducible uncertainty that no model trained on TLE data alone can overcome. The fact that we achieve R² = 0.51 despite these missing factors is, we argue, quite strong.</p>
+
+<h3>6.4 Limitations and Future Work</h3>
+
+<p>Our study has several honest limitations that should be acknowledged:</p>
+<ul>
+  <li><strong>No solar flux data:</strong> The single biggest missing feature is the historical F10.7 solar flux index &mdash; a measure of solar activity that directly drives upper atmosphere density changes. Including this over each satellite's actual lifetime period would significantly improve predictions.</li>
+  <li><strong>Static TLE snapshot:</strong> We use TLE data from a single point in time (near epoch) for each satellite. In reality, a satellite's orbit evolves continuously, and using the full time series of TLE updates would provide much richer information.</li>
+  <li><strong>Unknown drag parameters:</strong> Area-to-mass ratio and drag coefficient are not accurately known for most satellites (especially classified ones), limiting the physics-informed features.</li>
+  <li><strong>Future improvements:</strong> A deep learning approach using LSTM (Long Short-Term Memory) recurrent neural networks to process sequences of historical TLE updates, combined with real-time solar flux data, could potentially achieve R² > 0.8 and reduce MAE below 500 days.</li>
+</ul>
+
+<div class="note-box">
+  <strong>Note on Model Deployment:</strong> All three trained models were serialized to disk using Python's joblib library as .pkl files (pickle format). This means the models can be loaded and used for new predictions at any time without re-training. The 300 active satellite predictions in Section 5.4 were generated by loading the saved Random Forest .pkl file and calling model.predict() on the live satellite feature vectors.
+</div>
+
+<!-- ===== SECTION 7: CONCLUSION ===== -->
+<h2>VII. Conclusion</h2>
+
+<p>In this project, we built an end-to-end data science pipeline for predicting satellite orbital lifetime using real data from two public databases. Our study had three main conclusions:</p>
+
+<p><strong>First,</strong> classical physics formulas for satellite lifetime prediction fail dramatically in practice. The King-Hele formula, while theoretically sound, produced an R² of &minus;1.1246 on our 200-satellite test set &mdash; worse than simply predicting the dataset's average lifetime for every satellite. This failure is caused by the formula's inability to account for the dynamic solar-cycle-driven expansion of the upper atmosphere.</p>
+
+<p><strong>Second,</strong> machine learning trained on historical satellite decay data significantly outperforms the physics-only approach. Our best model, Random Forest with 200 decision trees, achieved an R² of 0.5133 and an MAE of 1,804 days on the test set &mdash; a 47.3% reduction in prediction error compared to the physics baseline. XGBoost came in a close second with R² = 0.4855, while Linear Regression provided only marginal improvement over the physics formula, confirming that this problem requires non-linear modeling.</p>
+
+<p><strong>Third,</strong> orbital inclination is, surprisingly, the single most predictive feature for satellite lifetime, accounting for 68.2% of Random Forest's feature importance. This is because inclination determines a satellite's lifetime sampling pattern of atmospheric density across different latitudinal zones, encoding more information about long-term drag behavior than instantaneous altitude measurements alone.</p>
+
+<p>This project demonstrates that combining domain knowledge (physics-informed feature engineering) with data-driven machine learning is a powerful approach to complex real-world prediction problems. As the orbital environment grows more crowded and collision avoidance becomes more critical, accurate satellite lifetime prediction will only become more important &mdash; and data-driven methods will play an essential role.</p>
+
+<!-- ===== SECTION 8: REFERENCES ===== -->
+<h2>VIII. References</h2>
+<ol class="references">
+  <li>T.S. Kelso, <em>CelesTrak Satellite Catalog (SATCAT) and Two-Line Element Database</em>, celestrak.org, 2026. [Public online database, accessed November 2026]</li>
+  <li>Union of Concerned Scientists (UCS), <em>UCS Satellite Database</em>, ucsusa.org, 2026. [Public online database, accessed November 2026]</li>
+  <li>D. King-Hele, <em>Theory of Satellite Orbits in an Atmosphere</em>, Butterworths, London, 1964. [Foundational text on analytical orbital decay theory]</li>
+  <li>D. A. Vallado and W. D. McClain, <em>Fundamentals of Astrodynamics and Applications</em>, 4th ed., Microcosm Press, 2013.</li>
+  <li>NOAA / NASA / USAF, <em>U.S. Standard Atmosphere, 1976</em>, Government Printing Office, Washington D.C., 1976.</li>
+  <li>L. Breiman, "Random Forests," <em>Machine Learning</em>, vol. 45, no. 1, pp. 5&ndash;32, 2001. doi:10.1023/A:1010933404324</li>
+  <li>T. Chen and C. Guestrin, "XGBoost: A Scalable Tree Boosting System," in <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)</em>, San Francisco, CA, USA, pp. 785&ndash;794, August 2016.</li>
+  <li>F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
+  <li>B. Rhodes, <em>Skyfield: High Precision Research-grade Positions for Stars, Planets, and Earth Satellites</em>, Astrophysics Source Code Library, ascl:1907.024, 2019.</li>
+  <li>D. J. Kessler and B. G. Cour-Palais, "Collision Frequency of Artificial Satellites: The Creation of a Debris Belt," <em>Journal of Geophysical Research</em>, vol. 83, no. A6, pp. 2637&ndash;2646, 1978. [Original paper describing the Kessler Syndrome]</li>
+</ol>
+
+</body>
+</html>

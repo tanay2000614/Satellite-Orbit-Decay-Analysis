@@ -1,0 +1,39 @@
+# Python virtual environment
+.venv/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.log
+DISABLE_HIBERNATION.bat
+
+# Scratch / temp scripts & notebooks
+embed_images_pdf.py
+test_skyfield.ipynb
+Untitled.ipynb
+phase1_data_acquisition.ipynb
+START_JUPYTER.bat
+Satellite_Orbit_Decay_Project_Report (1).pdf
+
+# Data and model files (consider using Git LFS if needed)
+models/
+data/raw/
+data/processed/
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+
+# OS generated files
+Thumbs.db
+.DS_Store

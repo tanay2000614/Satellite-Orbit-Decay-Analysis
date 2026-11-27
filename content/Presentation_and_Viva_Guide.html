@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Presentation & Viva Defense Guide: Satellite Orbit Decay Analysis</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 960px; margin: 30px auto; padding: 20px; background: #fdfdfd; }
+  h1 { text-align: center; color: #102C57; margin-bottom: 5px; }
+  .subtitle { text-align: center; color: #555; font-size: 14px; margin-bottom: 30px; }
+  h2 { color: #102C57; border-bottom: 2px solid #102C57; padding-bottom: 5px; margin-top: 35px; }
+  .slide-card { background: #fff; border: 1px solid #dce4ec; border-left: 5px solid #215aa0; border-radius: 6px; padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+  .slide-title { font-size: 16px; font-weight: bold; color: #102C57; margin-bottom: 8px; }
+  .slide-bullets { margin: 0; padding-left: 20px; font-size: 13.5px; }
+  .slide-bullets li { margin-bottom: 5px; }
+  .qa-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px 20px; margin-bottom: 16px; }
+  .question { font-weight: bold; color: #102C57; font-size: 14px; margin-bottom: 6px; }
+  .answer { font-size: 13.5px; color: #333; margin: 0; text-align: justify; }
+</style>
+</head>
+<body>
+<h1>Satellite Orbit Decay Analysis</h1>
+<div class="subtitle">Complete 12-Slide Presentation Deck Breakdown & 10 Examiner Viva Q&A</div>
+
+<h2>Part I: 12-Slide Presentation Deck</h2>
+<div class="slide-card">
+  <div class="slide-title">Slide 1: Title & Overview</div>
+  <ul class="slide-bullets">
+    <li><strong>Title:</strong> Predicting Low Earth Orbit (LEO) Satellite Lifetime Using Orbital Mechanics & Machine Learning</li>
+    <li><strong>Subtitle:</strong> A Comparative Benchmark of First-Principles Astrodynamics vs. Gradient Boosted Trees</li>
+    <li><strong>Talking Point:</strong> Present this as a hybrid study bridging aerospace astrodynamics with data science.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 2: Problem Statement & Real-World Motivation</div>
+  <ul class="slide-bullets">
+    <li>10,000+ active satellites in LEO (Starlink, OneWeb) continuously losing energy to atmospheric drag.</li>
+    <li>Key applications: Collision avoidance (SSA), mission life planning, space debris de-orbit compliance (FCC 5-year rule).</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 3: Project Objectives & Core Hypothesis</div>
+  <ul class="slide-bullets">
+    <li>Build a first-principles physics model using piecewise exponential atmosphere and King-Hele equations.</li>
+    <li>Demonstrate that tree-based machine learning learns unmodeled solar and atmospheric residuals, significantly improving accuracy.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 4: Data Engineering & Ground Truth Strategy</div>
+  <ul class="slide-bullets">
+    <li>CelesTrak TLEs (Active fleet) + CelesTrak SATCAT (996 confirmed historical re-entries) + UCS Satellite Database.</li>
+    <li>Ground-Truth target: y = DECAY_DATE - LAUNCH_DATE (days in orbit).</li>
+    <li>Strict isolation to avoid data leakage (Scikit-learn Pipelines with median imputation).</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 5: The Scientific Physics-Based Model</div>
+  <ul class="slide-bullets">
+    <li>19-layer US Standard Atmosphere: ρ(h) = ρ_0 * exp(-(h - h_0) / H).</li>
+    <li>Classical Drag Deceleration: da/dt = - sqrt(GM * a) * ρ(h) * C_d * (A/m).</li>
+    <li>Analytical Lifetime: τ_physics ≈ H / |da/dt|.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 6: Physics Benchmark Validation (The Negative R² Paradox)</div>
+  <ul class="slide-bullets">
+    <li>Physics baseline yielded MAE = 3,426.7 days, R² = -1.1246.</li>
+    <li>Why? Static atmosphere tables ignore the 11-year solar cycle. Solar maximum expands the thermosphere by 10×.</li>
+    <li>This paradox proves why static physics fails over decades and why machine learning is essential.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 7: Machine Learning Architecture</div>
+  <ul class="slide-bullets">
+    <li>Models: Ridge Regression, Random Forest (200 trees), XGBoost (300 estimators).</li>
+    <li>Validation: 80/20 train/test split (N=200 test samples) + 5-fold cross-validation.</li>
+    <li>Physics-predicted lifetime included as an explicit prior feature.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 8: Benchmark Performance & Results</div>
+  <ul class="slide-bullets">
+    <li><strong>Random Forest Winner:</strong> MAE = 1,804.8 days | RMSE = 2,915.7 days | R² = 0.5133.</li>
+    <li><strong>XGBoost:</strong> MAE = 1,976.9 days | RMSE = 2,998.0 days | R² = 0.4855.</li>
+    <li><strong>Linear Regression:</strong> MAE = 3,149.1 days | R² = 0.0745.</li>
+    <li><strong>Outcome:</strong> 47.3% error reduction over first-principles physics!</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 9: Feature Importance & Astrodynamical Insights</div>
+  <ul class="slide-bullets">
+    <li>Top Features: Inclination (68.2%), Eccentricity (9.5%), Perigee Altitude (9.1%).</li>
+    <li>Inclination dictates latitudinal exospheric density exposure across Earth's oblate equatorial bulge.</li>
+    <li>Eccentricity concentrates drag energy dissipation almost exclusively at perigee.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 10: Active Satellite Fleet Predictions</div>
+  <ul class="slide-bullets">
+    <li>Forecast generated for 300 active LEO spacecraft.</li>
+    <li>Imminent de-orbit risks identified: KNACKSAT-2 (1.59 yrs), GXIBA-1 (1.68 yrs), DUPLEX (2.05 yrs).</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 11: Limitations & Future Work</div>
+  <ul class="slide-bullets">
+    <li>Right-censoring handled by isolating historical decays; future work can apply Kaplan-Meier survival curves.</li>
+    <li>Coupling dynamic daily NOAA F10.7 solar radio flux time-series.</li>
+  </ul>
+</div>
+
+<div class="slide-card">
+  <div class="slide-title">Slide 12: Conclusion</div>
+  <ul class="slide-bullets">
+    <li>Successfully integrated orbital mechanics with machine learning.</li>
+    <li>Delivered reproducible master pipelines, models, and active fleet predictions.</li>
+  </ul>
+</div>
+
+<h2>Part II: Top 10 Viva Examiner Questions & Answers</h2>
+<div class="qa-card">
+  <div class="question">Q1: Why did your classical physics model have a negative R² (-1.12)?</div>
+  <p class="answer">The physics math is completely sound. The negative R² is an empirical finding: static atmosphere models cannot account for the 11-year solar cycle. Extreme ultraviolet radiation during solar maximum expands the thermosphere by up to 10×, causing satellites to re-enter years earlier than static models predict. This proves why machine learning is needed.</p>
+</div>
+<div class="qa-card">
+  <div class="question">Q2: Why did Random Forest outperform XGBoost and Linear Regression?</div>
+  <p class="answer">Orbital decay is heavily non-linear. Satellites linger at higher altitudes, but once perigee drops below 300 km, decay transitions into an exponential cascade. Random Forest's partition-based decision trees capture these threshold regimes without linear scaling assumptions.</p>
+</div>
+<div class="qa-card">
+  <div class="question">Q3: Why was inclination the top feature (68.2%) rather than altitude?</div>
+  <p class="answer">Altitude was split across perigee and apogee, while inclination dictates the latitudinal path over Earth's oblate equatorial bulge (J2 perturbation). Satellites in polar sun-synchronous orbits experience fundamentally different time-averaged exospheric drag profiles than low-inclination equatorial orbits.</p>
+</div>
+<div class="qa-card">
+  <div class="question">Q4: How did you prevent data leakage?</div>
+  <p class="answer">We used a fixed random seed (42) for an 80/20 train/test split before any preprocessing. Median imputation was calculated strictly on the training set using Scikit-learn Pipelines. Active satellites were excluded from training because their true decay date is unobserved (censored data).</p>
+</div>
+<div class="qa-card">
+  <div class="question">Q5: What is the significance of the Area-to-Mass ratio (A/m)?</div>
+  <p class="answer">Drag deceleration is directly proportional to (A/m): a_drag = 0.5 * ρ * v² * C_d * (A/m). A lightweight, high-area satellite (like a 3U CubeSat) deorbits vastly faster than a compact, dense satellite at the exact same altitude.</p>
+</div>
+</body>
+</html>

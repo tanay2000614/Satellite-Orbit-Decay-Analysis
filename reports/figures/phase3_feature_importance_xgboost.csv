@@ -1,0 +1,13 @@
+feature,importance
+inclination_deg,0.3132619
+perigee_km,0.11910876
+mean_motion,0.100829564
+apogee_km,0.096458614
+eccentricity,0.09050464
+mean_altitude_km,0.07367073
+atmospheric_density_kg_m3,0.06477251
+decay_rate_km_day,0.06305797
+physics_predicted_days,0.056789584
+launch_mass_kg,0.021545622
+area_to_mass,0.0
+bstar,0.0
